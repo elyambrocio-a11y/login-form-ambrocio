@@ -28,45 +28,61 @@ export default function Login() {
   }
 
   return (
-    <div>
-      <h1>My Login Form</h1>
+    <div
+      style={{
+        backgroundColor: "#dbeafe",
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#ffffff",
+          padding: "30px",
+          borderRadius: "10px",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+        }}
+      >
+        <h1> Login Form</h1>
 
-      <label>Username:</label>
-      <input
-        type="text"
-        placeholder="Enter username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
+        <label>Username:</label>
+        <input
+          type="text"
+          placeholder="Enter your username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-      <br />
-      <br />
+        <br />
+        <br />
 
-      <label>Password:</label>
-      <input
-        type={showPassword ? "text" : "password"}
-        placeholder="Enter password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+        <label>Password:</label>
+        <input
+          type={showPassword ? "text" : "password"}
+          placeholder="Enter password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-      <br />
-      <br />
+        <br />
+        <br />
 
-      <input
-        type="checkbox"
-        checked={showPassword}
-        onChange={(e) => setShowPassword(e.target.checked)}
-      />
-      <label> Show Password</label>
+        <input
+          type="checkbox"
+          checked={showPassword}
+          onChange={(e) => setShowPassword(e.target.checked)}
+        />
+        <label> Show Password</label>
 
-      <br />
-      <br />
+        <br />
+        <br />
 
-      <button onClick={handleLogin}>Login</button>
+        <button onClick={handleLogin}>Login</button>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+      </div>
     </div>
   );
 }
-;
